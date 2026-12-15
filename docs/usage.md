@@ -4,6 +4,8 @@
 
 Run `java Main calendar.ics`. Supported events need unique UID, DTSTART and DTEND as YYYYMMDDTHHMMSSZ. Events touching at an endpoint do not conflict. Unsupported recurrence/timezone rules fail explicitly.
 
+Use `java Main calendar.ics --min-overlap-minutes 15` to list only overlaps of at least fifteen minutes. The total counts the rows listed.
+
 ## Supported workflow
 
 1. Unfolded ICS UTC event parsing.

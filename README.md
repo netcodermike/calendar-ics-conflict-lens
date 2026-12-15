@@ -8,6 +8,7 @@ Inspect UTC calendar events and find overlapping time ranges with explicit unsup
 
 - Unfolded ICS UTC event parsing
 - Overlapping interval detection
+- Optional minimum overlap duration
 - Explicit rejection of recurrences/timezone rules
 
 ## Requirements
@@ -20,6 +21,7 @@ JDK 17 or newer.
 javac Main.java
 java Main --self-test
 java Main examples/calendar.ics
+java Main examples/calendar.ics --min-overlap-minutes 15
 ```
 
 Run `--help` where supported, or follow the examples in [docs/usage.md](docs/usage.md). Input files are never overwritten unless explicitly documented.
@@ -31,6 +33,8 @@ See [docs/usage.md](docs/usage.md) for a walkthrough and [docs/architecture.md](
 ## Boundaries
 
 Explicit UTC DTSTART/DTEND VEVENTs only; recurring, all-day, timezone-local and duration-only events must be normalized first.
+
+The minimum, when provided, is a positive number of whole minutes. A conflict exactly as long as the minimum appears in the report. Nested alarm properties are ignored when reading an event.
 
 ## Privacy
 
